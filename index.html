@@ -306,7 +306,7 @@ updateClock();
 async function fetchItems() {
   let items = [], cursor = null;
   do {
-    const url = 'https://api.loyverse.com/v1/items?limit=250' + (cursor ? '&cursor=' + cursor : '');
+    const url = 'https://corsproxy.io/?url=https://api.loyverse.com/v1/items?limit=250' + (cursor ? '&cursor=' + cursor : '');
     const res = await fetch(url, { headers: { Authorization: 'Bearer ' + TOKEN } });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
