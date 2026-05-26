@@ -284,7 +284,7 @@
 </div>
 
 <script>
-const TOKEN = 'ea72d0bcfe4a438aad213a106c9aea46';
+const TOKEN = 'a08759458f164207a99ab3b92f4c791f';
 const ROTATE_SECONDS = 8; // segundos por categoría
 const MAX_PRODUCTS = 8;   // máx productos visibles a la vez
 
@@ -306,7 +306,7 @@ updateClock();
 async function fetchItems() {
   let items = [], cursor = null;
   do {
-    const url = 'https://corsproxy.io/?url=https://api.loyverse.com/v1/items?limit=250' + (cursor ? '&cursor=' + cursor : '');
+    const url = 'https://corsproxy.io/?https://api.loyverse.com/v1.0/items?limit=250' + (cursor ? '&cursor=' + cursor : '');
     const res = await fetch(url, { headers: { Authorization: 'Bearer ' + TOKEN } });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
