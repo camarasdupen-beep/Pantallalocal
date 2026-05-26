@@ -26,40 +26,37 @@
     font-family: 'Barlow', sans-serif;
   }
 
-  /* Ambient glow */
   body::before {
     content: '';
     position: fixed; inset: 0;
     background:
-      radial-gradient(ellipse 70% 60% at 15% 10%, rgba(77,255,110,0.07) 0%, transparent 55%),
-      radial-gradient(ellipse 50% 50% at 85% 90%, rgba(212,255,58,0.05) 0%, transparent 55%);
+      radial-gradient(ellipse 80% 40% at 50% 0%, rgba(77,255,110,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 30% at 80% 100%, rgba(212,255,58,0.04) 0%, transparent 60%);
     pointer-events: none;
   }
 
-  /* ── LAYOUT ── */
+  /* ── LAYOUT vertical ── */
   .screen {
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     height: 100vh;
-    padding: 2.5vw 3vw;
-    gap: 2vw;
+    padding: 3vh 4vw;
+    gap: 1.5vh;
   }
 
   /* ── HEADER ── */
   header {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     border-bottom: 1px solid var(--card-border);
-    padding-bottom: 1.2vw;
+    padding-bottom: 1.5vh;
   }
-
-  .brand { display: flex; flex-direction: column; gap: 0.2rem; }
 
   .brand h1 {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    letter-spacing: 0.06em;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    letter-spacing: 0.05em;
     line-height: 1;
     color: var(--text);
   }
@@ -67,38 +64,40 @@
   .brand h1 em { color: var(--green); font-style: normal; }
 
   .brand p {
-    font-size: clamp(0.6rem, 1vw, 0.8rem);
+    font-size: clamp(0.55rem, 1.5vw, 0.75rem);
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--muted);
+    margin-top: 0.3rem;
   }
 
-  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+  .header-right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;
+    padding-top: 0.3rem;
+  }
 
   .live-badge {
-    display: inline-flex; align-items: center; gap: 0.4rem;
+    display: inline-flex; align-items: center; gap: 0.35rem;
     background: rgba(77,255,110,0.07);
     border: 1px solid rgba(77,255,110,0.2);
     border-radius: 20px;
-    padding: 0.3rem 0.9rem;
-    font-size: clamp(0.55rem, 0.9vw, 0.7rem);
+    padding: 0.25rem 0.8rem;
+    font-size: clamp(0.5rem, 1.2vw, 0.65rem);
     letter-spacing: 0.12em;
     color: var(--green);
     text-transform: uppercase;
   }
 
   .live-dot {
-    width: 7px; height: 7px; border-radius: 50%;
+    width: 6px; height: 6px; border-radius: 50%;
     background: var(--green);
     animation: blink 2s infinite;
   }
 
-  @keyframes blink {
-    0%,100% { opacity:1; } 50% { opacity:0.3; }
-  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
   .clock {
-    font-size: clamp(0.55rem, 0.9vw, 0.7rem);
+    font-size: clamp(0.5rem, 1.2vw, 0.65rem);
     color: var(--muted);
     letter-spacing: 0.08em;
   }
@@ -107,46 +106,42 @@
   .cat-banner {
     display: flex;
     align-items: center;
-    gap: 1.5vw;
-    overflow: hidden;
+    gap: 2vw;
   }
 
   .cat-label {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 5vw, 4rem);
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
     letter-spacing: 0.08em;
     color: var(--lime);
     white-space: nowrap;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateY(14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
   }
 
   .cat-label.visible { opacity: 1; transform: translateY(0); }
 
   .cat-line {
-    flex: 1;
-    height: 1px;
+    flex: 1; height: 1px;
     background: linear-gradient(to right, var(--lime), transparent);
-    opacity: 0.3;
+    opacity: 0.25;
   }
 
-  .cat-progress {
-    display: flex; gap: 6px;
-  }
+  .cat-progress { display: flex; gap: 5px; align-items: center; }
 
   .cat-dot {
-    width: 8px; height: 8px; border-radius: 50%;
+    width: 7px; height: 7px; border-radius: 50%;
     background: var(--muted);
-    transition: background 0.4s, transform 0.4s;
+    transition: background 0.3s, transform 0.3s;
   }
 
-  .cat-dot.active { background: var(--lime); transform: scale(1.3); }
+  .cat-dot.active { background: var(--lime); transform: scale(1.4); }
 
-  /* ── PRODUCTS GRID ── */
+  /* ── PRODUCTS GRID — optimizado para pantalla vertical ── */
   .products {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);  /* 2 columnas en portrait */
     gap: 1px;
     background: var(--card-border);
     border: 1px solid var(--card-border);
@@ -155,39 +150,39 @@
     align-content: start;
   }
 
-  .products.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .products.cols-1 { grid-template-columns: 1fr; }
   .products.cols-3 { grid-template-columns: repeat(3, 1fr); }
 
   .product-card {
     background: var(--card-bg);
-    padding: clamp(1rem, 2vw, 1.8rem);
+    padding: clamp(0.9rem, 2.5vh, 1.6rem) clamp(0.8rem, 2vw, 1.4rem);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.4s ease, transform 0.4s ease, background 0.2s;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
 
   .product-card.show { opacity: 1; transform: translateY(0); }
 
   .prod-name {
-    font-size: clamp(1rem, 1.8vw, 1.5rem);
+    font-size: clamp(0.85rem, 2.5vw, 1.3rem);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.2;
     color: var(--text);
   }
 
   .prod-desc {
-    font-size: clamp(0.7rem, 1.1vw, 0.9rem);
+    font-size: clamp(0.6rem, 1.5vw, 0.8rem);
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.4;
     flex: 1;
   }
 
   .prod-price {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-size: clamp(2rem, 6vw, 3.8rem);
     color: var(--lime);
     letter-spacing: 0.02em;
     line-height: 1;
@@ -195,25 +190,24 @@
   }
 
   .prod-price .sym {
-    font-size: 0.45em;
+    font-size: 0.4em;
     color: var(--muted);
     vertical-align: super;
-    margin-right: 2px;
+    margin-right: 1px;
   }
 
-  /* ── FOOTER PROGRESS BAR ── */
+  /* ── FOOTER ── */
   footer {
     display: flex;
     align-items: center;
     gap: 1rem;
+    padding-top: 0.5vh;
   }
 
   .progress-bar {
-    flex: 1;
-    height: 3px;
+    flex: 1; height: 3px;
     background: rgba(255,255,255,0.06);
-    border-radius: 2px;
-    overflow: hidden;
+    border-radius: 2px; overflow: hidden;
   }
 
   .progress-fill {
@@ -225,23 +219,17 @@
   }
 
   .footer-hint {
-    font-size: clamp(0.55rem, 0.9vw, 0.7rem);
+    font-size: clamp(0.5rem, 1.2vw, 0.65rem);
     color: var(--muted);
     letter-spacing: 0.1em;
     white-space: nowrap;
   }
 
-  /* ── ERROR / LOADING ── */
   .center-msg {
     grid-column: 1/-1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 4rem;
-    color: var(--muted);
-    gap: 1rem;
-    font-size: 1rem;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 4rem; color: var(--muted); gap: 1rem; font-size: 1rem;
   }
 
   .center-msg .icon { font-size: 3rem; }
@@ -284,20 +272,21 @@
 </div>
 
 <script>
-const TOKEN = 'a08759458f164207a99ab3b92f4c791f';
-const ROTATE_SECONDS = 8; // segundos por categoría
-const MAX_PRODUCTS = 8;   // máx productos visibles a la vez
+const TOKEN          = 'a08759458f164207a99ab3b92f4c791f';
+const PROXY          = 'https://corsproxy.io/?';
+const ROTATE_SECONDS = 8;   // segundos por slide
+const PAGE_SIZE      = 6;   // productos por slide (2 cols × 3 filas en portrait)
 
-let allItems = [];
-let categories = [];
-let catIndex = 0;
-let rotateTimer = null;
-let progressTimer = null;
+let allItems     = [];
+let categories   = [];
+let catIndex     = 0;
+let pageIndex    = 0;   // página dentro de la categoría actual
+let rotateTimer  = null;
 
-// ── Clock ─────────────────────────────────────────────────────
+// ── Reloj ─────────────────────────────────────────────────────
 function updateClock() {
   document.getElementById('clock').textContent =
-    new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    new Date().toLocaleTimeString('es', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
 }
 setInterval(updateClock, 1000);
 updateClock();
@@ -306,7 +295,7 @@ updateClock();
 async function fetchItems() {
   let items = [], cursor = null;
   do {
-    const url = 'https://corsproxy.io/?https://api.loyverse.com/v1.0/items?limit=250' + (cursor ? '&cursor=' + cursor : '');
+    const url = PROXY + 'https://api.loyverse.com/v1.0/items?limit=250' + (cursor ? '&cursor=' + cursor : '');
     const res = await fetch(url, { headers: { Authorization: 'Bearer ' + TOKEN } });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
@@ -318,10 +307,13 @@ async function fetchItems() {
 
 function getPrice(item) {
   const v = item.variants?.[0];
-  return v ? (v.default_price ?? v.price ?? null) : null;
+  if (!v) return null;
+  if (Array.isArray(v.stores) && v.stores.length > 0 && v.stores[0].price != null)
+    return v.stores[0].price;
+  return v.default_price ?? v.price ?? null;
 }
 
-// ── Build category map ────────────────────────────────────────
+// ── Categorías ────────────────────────────────────────────────
 function buildCategories(items) {
   const map = {};
   for (const item of items) {
@@ -336,86 +328,102 @@ function buildCategories(items) {
     .map(([name, items]) => ({ name, items }));
 }
 
-// ── Render category slide ─────────────────────────────────────
-function showCategory(idx) {
-  const cat = categories[idx];
+// ── Renderizar slide ──────────────────────────────────────────
+function showSlide(cIdx, pIdx) {
+  const cat = categories[cIdx];
   if (!cat) return;
 
-  // Label
+  const totalPages = Math.ceil(cat.items.length / PAGE_SIZE);
+  const start      = pIdx * PAGE_SIZE;
+  const visible    = cat.items.slice(start, start + PAGE_SIZE);
+
+  // Label categoría
   const label = document.getElementById('cat-label');
   label.classList.remove('visible');
-  setTimeout(() => { label.textContent = cat.name; label.classList.add('visible'); }, 50);
+  const labelText = totalPages > 1
+    ? `${cat.name}  ${pIdx + 1}/${totalPages}`
+    : cat.name;
+  setTimeout(() => { label.textContent = labelText; label.classList.add('visible'); }, 50);
 
-  // Dots
-  const dots = document.getElementById('cat-dots');
-  dots.innerHTML = categories.map((_, i) =>
-    `<div class="cat-dot ${i === idx ? 'active' : ''}"></div>`
+  // Dots (una por categoría)
+  document.getElementById('cat-dots').innerHTML = categories.map((_, i) =>
+    `<div class="cat-dot ${i === cIdx ? 'active' : ''}"></div>`
   ).join('');
 
-  // Products — pick up to MAX_PRODUCTS
-  const visible = cat.items.slice(0, MAX_PRODUCTS);
-  const cols = visible.length <= 2 ? 'cols-2' : visible.length <= 3 ? 'cols-3' : '';
+  // Grid
+  const cols = visible.length <= 2 ? 'cols-1' : visible.length === 3 ? 'cols-3' : '';
   const grid = document.getElementById('products');
   grid.className = 'products ' + cols;
 
   grid.innerHTML = visible.map(item => {
     const price = getPrice(item);
-    const desc = item.description
-      ? `<p class="prod-desc">${item.description}</p>`
-      : '';
+    const desc  = item.description ? `<p class="prod-desc">${item.description}</p>` : '';
     return `
       <div class="product-card">
         <p class="prod-name">${item.item_name}</p>
         ${desc}
-        <div class="prod-price"><span class="sym">$</span>${price.toFixed(2)}</div>
+        <div class="prod-price"><span class="sym">$</span>${price.toLocaleString('es-AR')}</div>
       </div>`;
   }).join('');
 
-  // Staggered reveal
-  const cards = grid.querySelectorAll('.product-card');
-  cards.forEach((c, i) => setTimeout(() => c.classList.add('show'), 80 + i * 60));
+  // Animación escalonada
+  grid.querySelectorAll('.product-card').forEach((c, i) =>
+    setTimeout(() => c.classList.add('show'), 60 + i * 50)
+  );
 
-  // Footer hint
+  // Footer
   const total = cat.items.length;
   document.getElementById('footer-hint').textContent =
-    total > MAX_PRODUCTS
-      ? `Mostrando ${visible.length} de ${total} productos`
+    total > PAGE_SIZE
+      ? `${start + 1}–${Math.min(start + PAGE_SIZE, total)} de ${total} productos`
       : `${total} producto${total !== 1 ? 's' : ''}`;
 }
 
-// ── Progress bar ──────────────────────────────────────────────
+// ── Barra de progreso ─────────────────────────────────────────
 function startProgress() {
   const bar = document.getElementById('progress');
   bar.style.transition = 'none';
   bar.style.width = '0%';
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      bar.style.transition = `width ${ROTATE_SECONDS}s linear`;
-      bar.style.width = '100%';
-    });
-  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    bar.style.transition = `width ${ROTATE_SECONDS}s linear`;
+    bar.style.width = '100%';
+  }));
 }
 
-// ── Rotation ─────────────────────────────────────────────────
-function nextCategory() {
-  catIndex = (catIndex + 1) % categories.length;
-  showCategory(catIndex);
+// ── Avanzar al siguiente slide ────────────────────────────────
+function nextSlide() {
+  const cat        = categories[catIndex];
+  const totalPages = Math.ceil(cat.items.length / PAGE_SIZE);
+
+  if (pageIndex + 1 < totalPages) {
+    // Más páginas en esta categoría
+    pageIndex++;
+  } else {
+    // Siguiente categoría
+    catIndex  = (catIndex + 1) % categories.length;
+    pageIndex = 0;
+  }
+
+  showSlide(catIndex, pageIndex);
   startProgress();
 }
 
+// ── Arrancar rotación ─────────────────────────────────────────
 function startRotation() {
   if (rotateTimer) clearInterval(rotateTimer);
-  showCategory(catIndex);
+  catIndex  = 0;
+  pageIndex = 0;
+  showSlide(catIndex, pageIndex);
   startProgress();
-  rotateTimer = setInterval(nextCategory, ROTATE_SECONDS * 1000);
+  rotateTimer = setInterval(nextSlide, ROTATE_SECONDS * 1000);
 }
 
-// ── Data refresh ──────────────────────────────────────────────
+// ── Cargar datos ──────────────────────────────────────────────
 async function refresh() {
   try {
     const items = await fetchItems();
-    allItems = items;
-    categories = buildCategories(items);
+    allItems    = items;
+    categories  = buildCategories(items);
     if (!categories.length) {
       document.getElementById('products').innerHTML =
         '<div class="center-msg"><span class="icon">📦</span><span>Sin productos disponibles.</span></div>';
@@ -429,17 +437,16 @@ async function refresh() {
       `<div class="center-msg">
         <span class="icon">⚠️</span>
         <span>No se pudo conectar con Loyverse.</span>
-        <small style="color:#4a6a4e;font-size:0.75rem">Revisa la conexión o el token de acceso.</small>
       </div>`;
   }
 }
 
-// Reload data every 5 minutes without interrupting rotation
+// Actualiza datos cada 5 min sin interrumpir rotación
 setInterval(async () => {
   try {
     const items = await fetchItems();
-    allItems = items;
-    categories = buildCategories(items);
+    allItems    = items;
+    categories  = buildCategories(items);
   } catch {}
 }, 5 * 60 * 1000);
 
